@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tour Management System - Destinations</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="destinations-page">
+    <!-- Overlay for mobile -->
+    <div class="overlay" id="overlay"></div>
+    
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>TourGuide</h2>
+            <p>Management System</p>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="index.html">Dashboard</a></li>
+            <li><a href="tours.html">Tours</a></li>
+            <li><a href="bookings.html">Bookings</a></li>
+            <li><a href="customers.html">Customers</a></li>
+            <li><a href="guides.html">Tour Guides</a></li>
+            <li><a href="destinations.html" class="active">Destinations</a></li>
+            <li><a href="reports.html">Reports</a></li>
+            <li><a href="settings.html">Settings</a></li>
+            <li><a href="login.html">Logout</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Header -->
+        <header class="header">
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <div class="user-info">
+                <div class="user-avatar">A</div>
+                <div>
+                    <div><strong>Admin User</strong></div>
+                    <div>Tour Manager</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <div class="content">
+            <h1 class="page-title">Destinations Management</h1>
+            
+            <!-- Destination Statistics -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">15</span>
+                    <div class="stat-label">Total Destinations</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">12</span>
+                    <div class="stat-label">Active Destinations</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">3</span>
+                    <div class="stat-label">New This Year</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">89%</span>
+                    <div class="stat-label">Average Occupancy</div>
+                </div>
+            </div>
+
+            <!-- Add New Destination -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Add New Destination</h3>
+                </div>
+                <div class="card-content">
+                    <form id="addDestinationForm">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div class="form-group">
+                                <label for="destinationName">Destination Name</label>
+                                <input type="text" id="destinationName" class="form-control" placeholder="e.g., Paris, France" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="destinationCountry">Country</label>
+                                <input type="text" id="destinationCountry" class="form-control" placeholder="e.g., France" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="destinationRegion">Region/Continent</label>
+                                <select id="destinationRegion" class="form-control" required>
+                                    <option value="">Select Region</option>
+                                    <option value="europe">Europe</option>
+                                    <option value="asia">Asia</option>
+                                    <option value="north-america">North America</option>
+                                    <option value="south-america">South America</option>
+                                    <option value="africa">Africa</option>
+                                    <option value="oceania">Oceania</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="destinationCategory">Category</label>
+                                <select id="destinationCategory" class="form-control" required>
+                                    <option value="">Select Category</option>
+                                    <option value="cultural">Cultural</option>
+                                    <option value="historical">Historical</option>
+                                    <option value="adventure">Adventure</option>
+                                    <option value="beach">Beach/Resort</option>
+                                    <option value="urban">Urban</option>
+                                    <option value="nature">Nature</option>
+                                    <option value="religious">Religious</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="destinationDescription">Description</label>
+                            <textarea id="destinationDescription" class="form-control" rows="3" placeholder="Describe the destination, attractions, and highlights..."></textarea>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div class="form-group">
+                                <label for="bestSeason">Best Season to Visit</label>
+                                <input type="text" id="bestSeason" class="form-control" placeholder="e.g., Spring, Summer">
+                            </div>
+                            <div class="form-group">
+                                <label for="averageCost">Average Cost per Day</label>
+                                <input type="number" id="averageCost" class="form-control" placeholder="150">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add Destination</button>
+                        <button type="reset" class="btn btn-secondary">Clear Form</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Popular Destinations -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Popular Destinations</h3>
+                </div>
+                <div class="card-content">
+                    <div class="tour-item">
+                        <h4>Paris, France</h4>
+                        <p>Cultural & Historical • Europe</p>
+                        <p>15 tours available • 234 bookings this year • $180/day average</p>
+                        <div class="tour-actions">
+                            <button class="btn btn-primary">View Tours</button>
+                            <button class="btn btn-secondary">Edit</button>
+                            <button class="btn btn-success">Add Tour</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tour-item">
+                        <h4>Tokyo, Japan</h4>
+                        <p>Urban & Cultural • Asia</p>
+                        <p>8 tours available • 156 bookings this year • $220/day average</p>
+                        <div class="tour-actions">
+                            <button class="btn btn-primary">View Tours</button>
+                            <button class="btn btn-secondary">Edit</button>
+                            <button class="btn btn-success">Add Tour</button>
+                        </div>
+                    </div>
+
+                    <div class="tour-item">
+                        <h4>London, United Kingdom</h4>
+                        <p>Historical & Cultural • Europe</p>
+                        <p>12 tours available • 189 bookings this year • $160/day average</p>
+                        <div class="tour-actions">
+                            <button class="btn btn-primary">View Tours</button>
+                            <button class="btn btn-secondary">Edit</button>
+                            <button class="btn btn-success">Add Tour</button>
+                        </div>
+                    </div>
+
+                    <div class="tour-item">
+                        <h4>Rome, Italy</h4>
+                        <p>Historical & Cultural • Europe</p>
+                        <p>10 tours available • 145 bookings this year • $140/day average</p>
+                        <div class="tour-actions">
+                            <button class="btn btn-primary">View Tours</button>
+                            <button class="btn btn-secondary">Edit</button>
+                            <button class="btn btn-success">Add Tour</button>
+                        </div>
+                    </div>
+
+                    <div class="tour-item">
+                        <h4>New York City, USA</h4>
+                        <p>Urban & Cultural • North America</p>
+                        <p>6 tours available • 98 bookings this year • $200/day average</p>
+                        <div class="tour-actions">
+                            <button class="btn btn-primary">View Tours</button>
+                            <button class="btn btn-secondary">Edit</button>
+                            <button class="btn btn-success">Add Tour</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Destination Performance Table -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Destination Performance Analysis</h3>
+                </div>
+                <div class="card-content">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Destination</th>
+                                <th>Total Tours</th>
+                                <th>Bookings YTD</th>
+                                <th>Revenue YTD</th>
+                                <th>Avg Rating</th>
+                                <th>Growth</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Paris, France</td>
+                                <td>15</td>
+                                <td>234</td>
+                                <td>$42,120</td>
+                                <td>4.8</td>
+                                <td style="color: green;">+12%</td>
+                                <td><span class="booking-status status-confirmed">Active</span></td>
+                            </tr>
+                            <tr>
+                                <td>Tokyo, Japan</td>
+                                <td>8</td>
+                                <td>156</td>
+                                <td>$34,320</td>
+                                <td>4.9</td>
+                                <td style="color: green;">+8%</td>
+                                <td><span class="booking-status status-confirmed">Active</span></td>
+                            </tr>
+                            <tr>
+                                <td>London, UK</td>
+                                <td>12</td>
+                                <td>189</td>
+                                <td>$30,240</td>
+                                <td>4.7</td>
+                                <td style="color: green;">+5%</td>
+                                <td><span class="booking-status status-confirmed">Active</span></td>
+                            </tr>
+                            <tr>
+                                <td>Barcelona, Spain</td>
+                                <td>7</td>
+                                <td>87</td>
+                                <td>$15,660</td>
+                                <td>4.6</td>
+                                <td style="color: red;">-3%</td>
+                                <td><span class="booking-status status-pending">Review</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

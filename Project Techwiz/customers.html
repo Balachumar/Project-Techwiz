@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tour Management System - Customers</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="customers-page">
+    <!-- Overlay for mobile -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>TourGuide</h2>
+            <p>Management System</p>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="index.html">Dashboard</a></li>
+            <li><a href="tours.html">Tours</a></li>
+            <li><a href="bookings.html">Bookings</a></li>
+            <li><a href="customers.html" class="active">Customers</a></li>
+            <li><a href="guides.html">Tour Guides</a></li>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="reports.html">Reports</a></li>
+            <li><a href="settings.html">Settings</a></li>
+            <li><a href="login.html">Logout</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Header -->
+        <header class="header">
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <div class="user-info">
+                <div class="user-avatar">A</div>
+                <div>
+                    <div><strong>Admin User</strong></div>
+                    <div>Tour Manager</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <div class="content">
+            <h1 class="page-title">Customer Management</h1>
+            
+            <!-- Customer Statistics -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">1,247</span>
+                    <div class="stat-label">Total Customers</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">89</span>
+                    <div class="stat-label">New This Month</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">456</span>
+                    <div class="stat-label">Active Customers</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">98%</span>
+                    <div class="stat-label">Satisfaction Rate</div>
+                </div>
+            </div>
+
+            <!-- Add New Customer -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Add New Customer</h3>
+                </div>
+                <div class="card-content">
+                    <form id="addCustomerForm">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div class="form-group">
+                                <label for="customerName">Full Name</label>
+                                <input type="text" id="customerName" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="customerEmail">Email</label>
+                                <input type="email" id="customerEmail" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="customerPhone">Phone Number</label>
+                                <input type="tel" id="customerPhone" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="customerAddress">Address</label>
+                                <input type="text" id="customerAddress" class="form-control">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="customerNotes">Notes</label>
+                            <textarea id="customerNotes" class="form-control" rows="2"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add Customer</button>
+                        <button type="reset" class="btn btn-secondary">Clear Form</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Search and Filter -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Search Customers</h3>
+                </div>
+                <div class="card-content">
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                        <input type="text" placeholder="Search by name or email..." class="form-control" style="flex: 1; min-width: 200px;">
+                        <button class="btn btn-primary">Search</button>
+                        <button class="btn btn-secondary">Show All</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customers List -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>All Customers</h3>
+                </div>
+                <div class="card-content">
+                    <div id="customersList">
+                        <!-- Customers will be loaded here by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

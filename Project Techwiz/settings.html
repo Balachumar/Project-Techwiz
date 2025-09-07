@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tour Management System - Settings</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="settings-page">
+    <!-- Overlay for mobile -->
+    <div class="overlay" id="overlay"></div>
+    
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>TourGuide</h2>
+            <p>Management System</p>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="index.html">Dashboard</a></li>
+            <li><a href="tours.html">Tours</a></li>
+            <li><a href="bookings.html">Bookings</a></li>
+            <li><a href="customers.html">Customers</a></li>
+            <li><a href="guides.html">Tour Guides</a></li>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="reports.html">Reports</a></li>
+            <li><a href="settings.html" class="active">Settings</a></li>
+            <li><a href="login.html">Logout</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Header -->
+        <header class="header">
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <div class="user-info">
+                <div class="user-avatar">A</div>
+                <div>
+                    <div><strong>Admin User</strong></div>
+                    <div>Tour Manager</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <div class="content">
+            <h1 class="page-title">System Settings</h1>
+            
+            <!-- General Settings -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>General Settings</h3>
+                </div>
+                <div class="card-content">
+                    <form id="generalSettingsForm">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div class="form-group">
+                                <label for="companyName">Company Name</label>
+                                <input type="text" id="companyName" class="form-control" value="TourGuide Management System">
+                            </div>
+                            <div class="form-group">
+                                <label for="companyEmail">Company Email</label>
+                                <input type="email" id="companyEmail" class="form-control" value="info@tourguide.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="companyPhone">Company Phone</label>
+                                <input type="tel" id="companyPhone" class="form-control" value="+1-800-TOURS-01">
+                            </div>
+                            <div class="form-group">
+                                <label for="defaultCurrency">Default Currency</label>
+                                <select id="defaultCurrency" class="form-control">
+                                    <option value="USD">USD ($)</option>
+                                    <option value="EUR">EUR (€)</option>
+                                    <option value="GBP">GBP (£)</option>
+                                    <option value="JPY">JPY (¥)</option>
+                                    <option value="CAD">CAD (C$)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="companyAddress">Company Address</label>
+                            <textarea id="companyAddress" class="form-control" rows="2">123 Tourism Street, Travel City, TC 12345</textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save General Settings</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- System Preferences -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>System Preferences</h3>
+                </div>
+                <div class="card-content">
+                    <form id="systemPreferencesForm">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div class="form-group">
+                                <label for="timeZone">Time Zone</label>
+                                <select id="timeZone" class="form-control">
+                                    <option value="UTC-8">UTC-8 (Pacific Time)</option>
+                                    <option value="UTC-5" selected>UTC-5 (Eastern Time)</option>
+                                    <option value="UTC+0">UTC+0 (GMT)</option>
+                                    <option value="UTC+1">UTC+1 (Central European Time)</option>
+                                    <option value="UTC+9">UTC+9 (Japan Standard Time)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="dateFormat">Date Format</label>
+                                <select id="dateFormat" class="form-control">
+                                    <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+                                    <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+                                    <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="language">System Language</label>
+                                <select id="language" class="form-control">
+                                    <option value="en" selected>English</option>
+                                    <option value="es">Spanish</option>
+                                    <option value="fr">French</option>
+                                    <option value="de">German</option>
+                                    <option value="ja">Japanese</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="recordsPerPage">Records Per Page</label>
+                                <select id="recordsPerPage" class="form-control">
+                                    <option value="10">10</option>
+                                    <option value="25" selected>25</option>
+                                    <option value="50">50</option>
+                                    <option value="100">100</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save System Preferences</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Notification Settings -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Notification Settings</h3>
+                </div>
+                <div class="card-content">
+                    <form id="notificationSettingsForm">
+                        <div style="display: grid; gap: 15px;">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="checkbox" id="emailNotifications" checked>
+                                <label for="emailNotifications">Send email notifications for new bookings</label>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="checkbox" id="smsNotifications">
+                                <label for="smsNotifications">Send SMS notifications for urgent updates</label>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="checkbox" id="customerReminders" checked>
+                                <label for="customerReminders">Send automatic booking reminders to customers</label>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="checkbox" id="paymentAlerts" checked>
+                                <label for="paymentAlerts">Alert for payment confirmations and failures</label>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="checkbox" id="reportNotifications">
+                                <label for="reportNotifications">Weekly/Monthly report summaries</label>
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-top: 20px;">
+                            <label for="notificationEmail">Notification Email</label>
+                            <input type="email" id="notificationEmail" class="form-control" value="admin@tourguide.com">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save Notification Settings</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Booking Settings -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Booking Settings</h3>
+                </div>
+                <div class="card-content">
+                    <form id="bookingSettingsForm">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div class="form-group">
+                                <label for="advanceBookingDays">Advance Booking Days</label>
+                                <input type="number" id="advanceBookingDays" class="form-control" value="30" min="1" max="365">
+                                <small style="color: #7f8c8d;">How many days in advance customers can book</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="cancellationDeadline">Cancellation Deadline (hours)</label>
+                                <input type="number" id="cancellationDeadline" class="form-control" value="24" min="1" max="168">
+                                <small style="color: #7f8c8d;">Hours before tour when cancellation is allowed</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="depositPercentage">Deposit Percentage</label>
+                                <input type="number" id="depositPercentage" class="form-control" value="20" min="0" max="100">
+                                <small style="color: #7f8c8d;">Percentage of total cost required as deposit</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="maxGroupSize">Default Max Group Size</label>
+                                <input type="number" id="maxGroupSize" class="form-control" value="15" min="1" max="50">
+                                <small style="color: #7f8c8d;">Default maximum people per tour group</small>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save Booking Settings</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Security Settings -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Security Settings</h3>
+                </div>
+                <div class="card-content">
+                    <form id="securitySettingsForm">
+                        <div class="form-group">
+                            <label for="currentPassword">Current Password</label>
+                            <input type="password" id="currentPassword" class="form-control">
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div class="form-group">
+                                <label for="newPassword">New Password</label>
+                                <input type="password" id="newPassword" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label for="confirmPassword">Confirm New Password</label>
+                                <input type="password" id="confirmPassword" class="form-control">
+                            </div>
+                        </div>
+                        <div style="display: grid; gap: 15px; margin-top: 20px;">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="checkbox" id="twoFactorAuth">
+                                <label for="twoFactorAuth">Enable Two-Factor Authentication</label>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="checkbox" id="sessionTimeout" checked>
+                                <label for="sessionTimeout">Auto-logout after 30 minutes of inactivity</label>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="checkbox" id="loginAlerts" checked>
+                                <label for="loginAlerts">Send email alerts for new logins</label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Update Security Settings</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Backup & Maintenance -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Backup & Maintenance</h3>
+                </div>
+                <div class="card-content">
+                    <div style="display: grid; gap: 20px;">
+                        <div>
+                            <h4>Data Backup</h4>
+                            <p style="color: #7f8c8d; margin-bottom: 15px;">Last backup: March 15, 2024 at 2:30 AM</p>
+                            <button class="btn btn-primary">Create Backup Now</button>
+                            <button class="btn btn-secondary">Schedule Automatic Backup</button>
+                        </div>
+                        <div>
+                            <h4>System Maintenance</h4>
+                            <p style="color: #7f8c8d; margin-bottom: 15px;">Clean up temporary files and optimize database performance</p>
+                            <button class="btn btn-secondary">Run Maintenance</button>
+                            <button class="btn btn-secondary">View System Logs</button>
+                        </div>
+                        <div>
+                            <h4>Data Export</h4>
+                            <p style="color: #7f8c8d; margin-bottom: 15px;">Export your data for external analysis or backup</p>
+                            <button class="btn btn-success">Export All Data</button>
+                            <button class="btn btn-success">Export Bookings Only</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Settings page specific functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Handle form submissions
+            const forms = ['generalSettingsForm', 'systemPreferencesForm', 'notificationSettingsForm', 'bookingSettingsForm', 'securitySettingsForm'];
+            
+            forms.forEach(formId => {
+                const form = document.getElementById(formId);
+                if (form) {
+                    form.addEventListener('submit', function(e) {
+                        e.preventDefault();
+                        const formName = formId.replace('Form', '').replace(/([A-Z])/g, ' $1').toLowerCase();
+                        showMessage(`${formName} saved successfully!`, 'success');
+                    });
+                }
+            });
+
+            // Handle backup and maintenance buttons
+            const maintenanceButtons = document.querySelectorAll('.card:last-child .btn');
+            maintenanceButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const action = this.textContent.toLowerCase();
+                    showMessage(`${action} initiated successfully!`, 'success');
+                });
+            });
+        });
+
+        // Message function (if not already in script.js)
+        function showMessage(message, type = 'info') {
+            let messageContainer = document.getElementById('messageContainer');
+            if (!messageContainer) {
+                messageContainer = document.createElement('div');
+                messageContainer.id = 'messageContainer';
+                messageContainer.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    z-index: 9999;
+                    max-width: 300px;
+                `;
+                document.body.appendChild(messageContainer);
+            }
+            
+            const messageElement = document.createElement('div');
+            messageElement.style.cssText = `
+                padding: 15px;
+                margin-bottom: 10px;
+                border-radius: 5px;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+                animation: slideIn 0.3s ease;
+            `;
+            
+            switch(type) {
+                case 'success':
+                    messageElement.style.backgroundColor = '#d4edda';
+                    messageElement.style.color = '#155724';
+                    messageElement.style.borderLeft = '4px solid #28a745';
+                    break;
+                case 'error':
+                    messageElement.style.backgroundColor = '#f8d7da';
+                    messageElement.style.color = '#721c24';
+                    messageElement.style.borderLeft = '4px solid #dc3545';
+                    break;
+                default:
+                    messageElement.style.backgroundColor = '#d1ecf1';
+                    messageElement.style.color = '#0c5460';
+                    messageElement.style.borderLeft = '4px solid #17a2b8';
+            }
+            
+            messageElement.textContent = message;
+            messageContainer.appendChild(messageElement);
+            
+            setTimeout(() => {
+                if (messageElement.parentNode) {
+                    messageElement.parentNode.removeChild(messageElement);
+                }
+            }, 4000);
+        }
+    </script>
+</body>
+</html>

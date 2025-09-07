@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tour Management System - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dashboard-page">
+    <!-- Overlay for mobile -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>TourGuide</h2>
+            <p>Management System</p>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="index.html" class="active">Dashboard</a></li>
+            <li><a href="tours.html">Tours</a></li>
+            <li><a href="bookings.html">Bookings</a></li>
+            <li><a href="customers.html">Customers</a></li>
+            <li><a href="guides.html">Tour Guides</a></li>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="reports.html">Reports</a></li>
+            <li><a href="settings.html">Settings</a></li>
+            <li><a href="login.html">Logout</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Header -->
+        <header class="header">
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <div class="user-info">
+                <div class="user-avatar">A</div>
+                <div>
+                    <div><strong>Admin User</strong></div>
+                    <div>Tour Manager</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <div class="content">
+            <h1 class="page-title">Dashboard</h1>
+            
+            <!-- Statistics Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number" id="totalTours">0</span>
+                    <div class="stat-label">Total Tours</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="activeBookings">0</span>
+                    <div class="stat-label">Active Bookings</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="totalCustomers">0</span>
+                    <div class="stat-label">Total Customers</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="monthlyRevenue">$0</span>
+                    <div class="stat-label">Monthly Revenue</div>
+                </div>
+            </div>
+
+            <!-- Recent Activities -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Recent Activities</h3>
+                </div>
+                <div class="card-content">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Activity</th>
+                                <th>User</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>10:30 AM</td>
+                                <td>New booking for Paris City Tour</td>
+                                <td>John Doe</td>
+                            </tr>
+                            <tr>
+                                <td>09:15 AM</td>
+                                <td>Tour guide assigned to Tokyo Adventure</td>
+                                <td>Admin</td>
+                            </tr>
+                            <tr>
+                                <td>08:45 AM</td>
+                                <td>Customer registered</td>
+                                <td>Jane Smith</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Quick Actions</h3>
+                </div>
+                <div class="card-content">
+                    <a href="tours.html" class="btn btn-primary">Add New Tour</a>
+                    <a href="bookings.html" class="btn btn-secondary">View Bookings</a>
+                    <a href="customers.html" class="btn btn-success">Add Customer</a>
+                    <a href="reports.html" class="btn btn-secondary">Generate Report</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

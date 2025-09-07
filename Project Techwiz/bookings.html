@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tour Management System - Bookings</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bookings-page">
+    <!-- Overlay for mobile -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>TourGuide</h2>
+            <p>Management System</p>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="index.html">Dashboard</a></li>
+            <li><a href="tours.html">Tours</a></li>
+            <li><a href="bookings.html" class="active">Bookings</a></li>
+            <li><a href="customers.html">Customers</a></li>
+            <li><a href="guides.html">Tour Guides</a></li>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="reports.html">Reports</a></li>
+            <li><a href="settings.html">Settings</a></li>
+            <li><a href="login.html">Logout</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Header -->
+        <header class="header">
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <div class="user-info">
+                <div class="user-avatar">A</div>
+                <div>
+                    <div><strong>Admin User</strong></div>
+                    <div>Tour Manager</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <div class="content">
+            <h1 class="page-title">Bookings Management</h1>
+            
+            <!-- Booking Statistics -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">89</span>
+                    <div class="stat-label">Pending Bookings</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">234</span>
+                    <div class="stat-label">Confirmed Bookings</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">12</span>
+                    <div class="stat-label">Cancelled Bookings</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">$23,500</span>
+                    <div class="stat-label">Total Revenue</div>
+                </div>
+            </div>
+
+            <!-- Filter Options -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Filter Bookings</h3>
+                </div>
+                <div class="card-content">
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                        <select class="form-control" style="width: auto;">
+                            <option>All Status</option>
+                            <option>Pending</option>
+                            <option>Confirmed</option>
+                            <option>Cancelled</option>
+                        </select>
+                        <select class="form-control" style="width: auto;">
+                            <option>All Tours</option>
+                            <option>Paris City Tour</option>
+                            <option>Tokyo Adventure</option>
+                            <option>London Explorer</option>
+                        </select>
+                        <input type="date" class="form-control" style="width: auto;">
+                        <button class="btn btn-primary">Apply Filters</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bookings List -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>All Bookings</h3>
+                </div>
+                <div class="card-content">
+                    <div id="bookingsList">
+                        <!-- Bookings will be loaded here by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
